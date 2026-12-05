@@ -2516,6 +2516,7 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 }
 
 pub fn load_custom_client() {
+    apply_rtunnel_app_name();
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
@@ -2613,7 +2614,12 @@ pub fn get_dst_align_rgba() -> usize {
     1
 }
 
+fn apply_rtunnel_app_name() {
+    *config::APP_NAME.write().unwrap() = "RTunnel".to_owned();
+}
+
 pub fn read_custom_client(config: &str) {
+    apply_rtunnel_app_name();
     let Ok(data) = decode64(config) else {
         log::error!("Failed to decode custom client config");
         return;
